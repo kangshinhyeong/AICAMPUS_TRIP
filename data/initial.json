@@ -1,0 +1,36 @@
+{
+  "attractions": [
+    {
+      "id": "AT-001",
+      "name": "해양전시관",
+      "region": "부산",
+      "category": "실내"
+    },
+    {
+      "id": "AT-002",
+      "name": "해안산책로",
+      "region": "부산",
+      "category": "야외"
+    },
+    {
+      "id": "AT-003",
+      "name": "지역역사관",
+      "region": "부산",
+      "category": "실내"
+    }
+  ],
+  "trips": [
+    {
+      "id": "TRIP-001",
+      "name": "부산 주말 여행",
+      "days": 2
+    }
+  ],
+  "itineraries": [
+    {
+      "trip_id": "TRIP-001",
+      "day": 1,
+      "attraction_id": "AT-001"
+    }
+  ]
+}
