@@ -22,7 +22,6 @@ def valid_amount(value):
 
 from langchain_core.tools import tool
 
-@tool
 def search_attractions(region: str, category: str | None = None) -> dict:
     """
     지역과 선택 분류로 관광지 목록을 조회한다.
@@ -52,7 +51,6 @@ def search_attractions(region: str, category: str | None = None) -> dict:
     
     raise NotImplementedError("search_attractions 구현 필요")
 
-@tool
 def calculate_trip_cost(transport: int, lodging: int, food: int, activity: int) -> dict:
     """교통·숙박·식비·활동 비용을 원 단위로 합산한다."""
     # TODO(Q2): 각 금액을 검증하고 항목별 금액과 합계를 반환한다.
@@ -78,7 +76,6 @@ def calculate_trip_cost(transport: int, lodging: int, food: int, activity: int) 
 
     raise NotImplementedError("calculate_trip_cost 구현 필요")
 
-@tool
 def add_itinerary_item(trip_id: str, day: int, attraction_id: str) -> dict:
     """여행의 지정 일차에 관광지를 한 건 등록한다."""
     # TODO(Q3): 여행·관광지·일차·중복 여부를 검증한 뒤 한 건 저장한다.\
