@@ -1,6 +1,8 @@
 # TRIP COMMAND [V2] RAG Agent
 
-예산 30만 원 안에서 실내 관광지를 추천합니다. 안내서에서 우천 시 운영 여부와 이동 시간을 확인합니다.
+부산 실내 관광지를 조회하고 PDF 안내서에서 우천 시 운영 여부, 입장 마감 시각, 이동 시간을 확인합니다. 답변에는 근거가 된 파일명과 페이지를 표시합니다.
+
+[V2 평가 문항](docs/EVALUATION.md) · [V1 실습 안내](docs/v1/README.md) · [V1 평가 문항](docs/v1/EVALUATION.md)
 
 ## 실습 순서
 
@@ -11,23 +13,22 @@
 | Q3 | 질문과 관련성이 높은 청크 고르기 | rag.py |
 | Q4 | 요청에 맞게 도구 선택하기 | agent_v2.py, rag.py |
 | Q5 | 검색 결과와 답변의 근거 확인하기 | agent_v2.py, search_flow.py |
-| Q6 | [V2] 테스트 및 제출 | EVALUATION.md |
+| Q6 | [V2] 테스트 및 제출 | [docs/EVALUATION.md](docs/EVALUATION.md) |
 
 ## 설치와 실행
 
-V1 저장소에서 `v2` 브랜치를 만들고 키트 안의 파일을 기존 프로젝트 폴더에 복사하세요. 이전 버전의 `README.md`와 `EVALUATION.md`는 이름을 바꿔 보관하세요.
+프로젝트 루트에서 실행하세요. 검색용 PDF는 [documents/](documents/)에, 평가 문서는 [docs/](docs/)에 있습니다.
 
 가상환경을 활성화한 뒤 아래 명령으로 패키지를 설치하세요. 기존 `.env`를 그대로 사용하세요. 파일이 없다면 프로젝트 최상위 폴더에 `.env.example`을 복사해 `.env`를 만들고 `OPENAI_API_KEY=` 뒤에 발급받은 키를 입력하세요.
 
 ```powershell
 python -m pip install -r requirements-v2.txt
+python run_v2.py
 ```
 
 문서 검색을 처음 실행할 때 PDF를 읽어 메모리에 Chroma 인덱스를 만들고 CPU용 리랭커(`BAAI/bge-reranker-v2-m3`)를 내려받습니다. 대화와 검증에는 `gpt-6-luna`, 임베딩에는 `text-embedding-3-small`을 사용합니다.
 
-V1을 끝내지 못했다면 제출 후 제공된 기준 답안에서 시작하세요.
-
-TODO를 완성한 뒤 `python run_v2.py`를 실행하세요.
+질문을 한 줄씩 입력하세요. 각 질문은 독립적으로 처리하며, 빈 줄을 입력하면 종료합니다.
 
 ## 구현 기준
 
@@ -41,4 +42,4 @@ TODO를 완성한 뒤 `python run_v2.py`를 실행하세요.
 
 **Q5**　검색 근거가 부족하면 새 검색어로 한 번만 더 검색하세요. 검색어가 같거나 두 번째 검색도 실패하면 중단하세요. 답변의 내용과 출처를 검사하고, 오류가 있으면 기존 검색 결과만으로 한 번 수정하세요. 다시 검증에 실패하면 `unverified`로 종료하세요.
 
-`EVALUATION.md`의 사례를 확인한 뒤 `v2` 브랜치에서 PR을 제출하세요.
+[V2 평가 문항](docs/EVALUATION.md)을 확인한 뒤 `v2` 브랜치에서 PR을 제출하세요.

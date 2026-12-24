@@ -1,5 +1,7 @@
 # TRIP COMMAND [V1] Tool Agent
 
+> V1 실습 자료입니다. 아래 명령은 [V1 제출 당시의 프로젝트](https://github.com/kangshinhyeong/AICAMPUS_TRIP/tree/3d7bbeb941cb624e651955f6ee14f56f3593d892) 루트에서 실행하세요. 현재 버전은 [V2 실행 안내](../../README.md)를 참고하세요.
+
 부산 관광지를 검색하고 여행 경비를 계산한 뒤 일정을 추가합니다.
 
 ## 실습 순서
@@ -69,4 +71,4 @@ V1부터 V4까지 같은 `.env`를 사용합니다. 새 터미널에서는 가�
 
 성공하면 `ok=True`와 `data`를 반환하세요. 실패하면 `ok=False`로 설정하고 `error`에 오류 코드와 메시지를 넣으세요.
 
-`EVALUATION.md`의 사례를 확인한 뒤 `v1` 브랜치에서 PR을 제출하세요.
+[V1 평가 문항](EVALUATION.md)을 확인한 뒤 `v1` 브랜치에서 PR을 제출하세요.
