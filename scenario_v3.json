@@ -1,0 +1,37 @@
+{
+  "event": "폭우로 첫 일정 취소. 부산역에서 16시 출발한다. 가족은 해양전시관을 선호한다. 첫날 대체 장소를 골라 달라.",
+  "roles": [
+    {
+      "name": "관광 담당",
+      "brief": "부산 실내 후보와 가족 선호를 검토하세요.",
+      "tools": [
+        "search_attractions",
+        "search_documents"
+      ]
+    },
+    {
+      "name": "일정·예산 담당",
+      "brief": "우천 이동시간과 마지막 입장을 비교하세요. 근거가 없는 금액은 확인 불가로 표시하세요.",
+      "tools": [
+        "calculate_trip_cost",
+        "search_documents"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "museum",
+      "label": "AT-003 지역역사관을 첫날 일정에 추가",
+      "action": "itinerary"
+    },
+    {
+      "id": "hold",
+      "label": "일정을 보류",
+      "action": "none"
+    }
+  ],
+  "recommended": "museum",
+  "check": "AT-001은 16:45 도착으로 16:30 입장 마감 이후. AT-003은 16:25 도착으로 17:10 이전.",
+  "applied": "TRIP-001 첫날 AT-003 한 건 추가. 기존 일정은 보존.",
+  "alternative": "hold"
+}
